@@ -1,12 +1,12 @@
 class Cask::CLI::Install
   def self.run(*cask_names)
     cask_names.each do |cask_name|
-      cask = begin
-               Cask.load(cask_name)
-             rescue CaskUnavailableError => e
-               onoe e
-             end
-      cask.install if cask
+      begin
+       cask = Cask.load(cask_name)
+       Cask::Installer.install(cask)
+      rescue CaskUnavailableError => e
+        onoe e
+      end
     end
   end
 
